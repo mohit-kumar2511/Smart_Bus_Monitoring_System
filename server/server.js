@@ -6,6 +6,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 
 const app = express();
+app.set('trust proxy', 1); // Trust the reverse proxy (Render) to fix rate limit warnings
 const PORT = process.env.PORT || 5002;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/sbms';
 
@@ -96,4 +97,3 @@ async function start() {
 }
 
 start();
-
